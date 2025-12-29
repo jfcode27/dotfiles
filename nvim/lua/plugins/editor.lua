@@ -72,15 +72,22 @@ return {
       -- "3rd/image.nvim", -- Optional image support in preview window: See `# Preview Mode` for more information
     },
     opts = {
-      auto_close = true,
-      update_focused_file = {
-        enable = true,
-        update_cwd = true,
+      close_if_last_window = true,
+      window = {
+        mappings = {
+          ["<C-j>"] = "navigate_down",
+          ["<C-k>"] = "navigate_up",
+          ["<C-h>"] = "close_node",
+          ["<C-l>"] = "open",
+        },
       },
-      view = {
-        width = 30,
-        side = "right",
-        auto_resize = true,
+      event_handlers = {
+        {
+          event = "file_opened",
+          handler = function()
+            require("neo-tree.command").execute({ action = "close" })
+          end,
+        },
       },
     },
   },
